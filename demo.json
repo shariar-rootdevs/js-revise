@@ -1,0 +1,48 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Shariar Mahmud",
+      "email": "shariar@example.com",
+      "role": "developer",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Rafi Khan",
+      "email": "rafi@example.com",
+      "role": "designer",
+      "active": false
+    },
+    {
+      "id": 3,
+      "name": "Nusrat Rahman",
+      "email": "nusrat@example.com",
+      "role": "qa-engineer",
+      "active": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": 101,
+      "title": "Fix login bug",
+      "assignedTo": 1,
+      "status": "in-progress",
+      "priority": "high"
+    },
+    {
+      "id": 102,
+      "title": "Update UI for dashboard",
+      "assignedTo": 2,
+      "status": "pending",
+      "priority": "medium"
+    },
+    {
+      "id": 103,
+      "title": "Write test cases for API",
+      "assignedTo": 3,
+      "status": "completed",
+      "priority": "low"
+    }
+  ]
+}

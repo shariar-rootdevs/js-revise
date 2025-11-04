@@ -1,0 +1,41 @@
+হ্যাঁ ভাই, তুমি পুরোটা একদম ঠিক ধরেছো 👍
+
+চলো তোমার কথাটা একটু structuredভাবে recap করি:
+
+1️⃣ Sync code
+
+সব sync line Call Stack এ push হয়ে sequentially execute হয়
+
+Execute হয়ে গেলে pop হয় → stack খালি হয়
+
+2️⃣ setTimeout / Timer
+
+setTimeout call → Browser API এ যায় → timer start হয়
+
+Timer শেষ হলে → callback function Callback Queue / MacroTask Queue এ চলে যায়
+
+Event loop → Call Stack খালি দেখলে → Callback Queue থেকে function push করে execute করে
+
+3️⃣ Promise
+
+new Promise(...) → immediately executor run হয় (sync part)
+
+.then(...) → resolve হলে Job Queue / Microtask Queue এ wait করে
+
+Event loop → Call Stack খালি হলে → Job Queue থেকে task pull করে execute করে
+
+✅ Microtask Queue (Promise) priority বেশি → Call Stack খালি হলে আগে execute হয়
+    
+4️⃣ Async function + fetch  
+
+await fetch(...) → Browser API / Node API এ network request
+
+Async function suspend হয় await point এ
+
+Remaining lines suspend হয়ে Job Queue / Microtask Queue তে wait করে
+
+Browser API resolve হলে → suspended code microtask queue এ push হয় → Event Loop call stack খালি হলে execute হয়
+
+res.json() ও async → await suspend → remaining line (console.log) আবার microtask queue তে wait করে
+
+শেষ পর্যন্ত console.log execute হয়
